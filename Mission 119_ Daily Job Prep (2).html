@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mission 119: Daily Job Prep</title>
+<meta name="claude:search" content="A 17-week daily practice tracker for coding interviews, DevOps, cybersecurity and cloud security. Tick off daily tasks, log LeetCode problems with spaced review, drill interview questions and run a mock interview timer. Includes XP levels, badges, a heatmap and an AI answer coach in a colorful study planner.">
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#16201b;--mut:#5d6b63;--line:#dbe2dc;--acc:#0b7a53;--soft:#e3f2ea;--warn:#a55b00}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1412;--card:#171e1b;--ink:#e6eee9;--mut:#93a49b;--line:#29332e;--acc:#3fcf95;--soft:#15291f;--warn:#f0a94b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 8px}a{color:var(--acc)}small,.mut{color:var(--mut)}
+button,select,textarea,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}button{cursor:pointer}button.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}.stats b{display:block;font-size:20px;color:var(--acc)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}.task>div{flex:1;min-width:0}.task input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.btns button{font-size:13px;padding:3px 8px}textarea{width:100%;margin-top:6px}
+.bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}.row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer}#clock{font-size:40px;font-variant-numeric:tabular-nums}</style>
+<h1>Mission 119</h1>
+<small>17 weeks to interview-ready: DSA, DevOps, security, cloud. <span id="sync"></span></small>
+<div class="stats"><div><b id="sDay">–</b><small>plan day</small></div><div><b id="sStreak">–</b><small>day streak</small></div><div><b id="sSolved">–</b><small>problems</small></div><div><b id="sPct">–</b><small>complete</small></div></div>
+<nav id="nav"></nav>
+<div id="view"></div>
+<style>:root{--bg:#f3f1ff;--card:#fff;--ink:#1d1840;--mut:#625d86;--line:#ddd8f5;--acc:#5b3df5;--soft:#e9e4ff;--c1:#c2186a;--c2:#007c89;--c3:#a85400;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141126;--card:#1f1b38;--ink:#efecff;--mut:#aaa4d0;--line:#352f5c;--acc:#a593ff;--soft:#2c2652;--c1:#ff74b4;--c2:#4fdbe6;--c3:#ffb454}}:root[data-theme=dark]{--bg:#141126;--card:#1f1b38;--ink:#efecff;--mut:#aaa4d0;--line:#352f5c;--acc:#a593ff;--soft:#2c2652;--c1:#ff74b4;--c2:#4fdbe6;--c3:#ffb454}
+h1{font-size:34px;color:var(--acc)}
+.stats div{border-top:5px solid var(--acc)}.stats div:nth-child(2){border-color:var(--c1)}.stats div:nth-child(3){border-color:var(--c2)}.stats div:nth-child(4){border-color:var(--c3)}
+.card{border-left:6px solid var(--acc)}#view .card:nth-child(3n+2){border-left-color:var(--c1)}#view .card:nth-child(3n){border-left-color:var(--c2)}
+.bar i{background:linear-gradient(90deg,var(--c2),var(--acc),var(--c1));transition:width .4s}
+.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px}.heat i{aspect-ratio:1;border-radius:3px;background:var(--soft)}.heat i.a{background:var(--c2)}.heat i.f{background:var(--c1)}
+.badge{display:inline-block;margin:3px;padding:5px 10px;border-radius:20px;background:var(--soft);opacity:.5}.badge.got{opacity:1;background:var(--c3);color:var(--bg)}
+.fx{position:fixed;top:-12px;width:8px;height:14px;pointer-events:none;animation:fall 1.4s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+#find{width:100%}</style>
+<style>
+header{background:linear-gradient(120deg,#7c2ae8,#db2777 65%,#d9480f);color:#fff;border-radius:16px;padding:18px 16px}header h1{color:#fff;font-size:24px}header small,header #sync{color:#fff}
+header .bar{background:#ffffff40;margin-top:8px}header .bar i{background:#fde047}#lvl{font-weight:700;margin-top:4px}
+.stats b{color:var(--c2)}.stats div,.stats div:nth-child(n){border:1px solid var(--line)}.stats div:nth-child(2) b{color:var(--c3)}.stats div:nth-child(3) b{color:#15924a}.stats div:nth-child(4) b{color:var(--c1)}
+nav button.on{background:linear-gradient(120deg,#7c2ae8,#db2777);color:#fff}
+.card,#view .card:nth-child(n){border:1px solid var(--line);border-top:4px solid var(--acc)}#view .card:nth-child(4n+2),#view>div>.card:nth-child(4n+2){border-top-color:var(--c2)}#view>div>.card:nth-child(4n+3){border-top-color:var(--c3)}#view>div>.card:nth-child(4n){border-top-color:var(--c1)}
+.heat{max-width:260px}.heat i.a,.heat i.f{background:var(--acc)}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:8px}.badge{margin:0;border-radius:10px;border:1px solid var(--line);background:none;text-align:center;opacity:.45;white-space:pre-line}.badge.got{background:var(--soft);color:var(--ink);opacity:1}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}.code{width:100%;font-family:monospace}
+</style>
+</main>
+<script>
+const P=`Arrays & Hashing|contains-duplicate,valid-anagram,two-sum,group-anagrams,top-k-frequent-elements,product-of-array-except-self,valid-sudoku,longest-consecutive-sequence,majority-element,sort-colors,subarray-sum-equals-k,next-permutation
+Two Pointers|valid-palindrome,two-sum-ii-input-array-is-sorted,3sum,container-with-most-water,trapping-rain-water,move-zeroes,remove-duplicates-from-sorted-array,merge-sorted-array
+Sliding Window|best-time-to-buy-and-sell-stock,longest-substring-without-repeating-characters,longest-repeating-character-replacement,permutation-in-string,minimum-window-substring,sliding-window-maximum,minimum-size-subarray-sum
+Stack|valid-parentheses,min-stack,evaluate-reverse-polish-notation,daily-temperatures,car-fleet,largest-rectangle-in-histogram,generate-parentheses,decode-string
+Binary Search|binary-search,search-a-2d-matrix,koko-eating-bananas,find-minimum-in-rotated-sorted-array,search-in-rotated-sorted-array,time-based-key-value-store,median-of-two-sorted-arrays
+Linked List|reverse-linked-list,merge-two-sorted-lists,reorder-list,remove-nth-node-from-end-of-list,copy-list-with-random-pointer,add-two-numbers,linked-list-cycle,find-the-duplicate-number,lru-cache,merge-k-sorted-lists,reverse-nodes-in-k-group
+Trees|invert-binary-tree,maximum-depth-of-binary-tree,diameter-of-binary-tree,balanced-binary-tree,same-tree,subtree-of-another-tree,lowest-common-ancestor-of-a-binary-search-tree,binary-tree-level-order-traversal,binary-tree-right-side-view,count-good-nodes-in-binary-tree,validate-binary-search-tree,kth-smallest-element-in-a-bst,construct-binary-tree-from-preorder-and-inorder-traversal,binary-tree-maximum-path-sum,serialize-and-deserialize-binary-tree
+Heap|kth-largest-element-in-a-stream,last-stone-weight,k-closest-points-to-origin,kth-largest-element-in-an-array,task-scheduler,design-twitter,find-median-from-data-stream
+Backtracking|subsets,combination-sum,permutations,subsets-ii,combination-sum-ii,word-search,palindrome-partitioning,letter-combinations-of-a-phone-number,n-queens
+Tries|implement-trie-prefix-tree,design-add-and-search-words-data-structure,word-search-ii
+Graphs|number-of-islands,max-area-of-island,clone-graph,rotting-oranges,pacific-atlantic-water-flow,surrounded-regions,course-schedule,course-schedule-ii,redundant-connection,word-ladder
+Advanced Graphs|network-delay-time,reconstruct-itinerary,min-cost-to-connect-all-points,swim-in-rising-water,cheapest-flights-within-k-stops
+1-D DP|climbing-stairs,min-cost-climbing-stairs,house-robber,house-robber-ii,longest-palindromic-substring,palindromic-substrings,decode-ways,coin-change,maximum-product-subarray,word-break,longest-increasing-subsequence,partition-equal-subset-sum
+2-D DP|unique-paths,longest-common-subsequence,best-time-to-buy-and-sell-stock-with-cooldown,coin-change-ii,target-sum,interleaving-string,longest-increasing-path-in-a-matrix,distinct-subsequences,edit-distance,burst-balloons,regular-expression-matching
+Greedy & Intervals|maximum-subarray,jump-game,jump-game-ii,gas-station,hand-of-straights,partition-labels,valid-parenthesis-string,insert-interval,merge-intervals,non-overlapping-intervals,minimum-interval-to-include-each-query
+Math & Bits|rotate-image,spiral-matrix,set-matrix-zeroes,happy-number,plus-one,powx-n,multiply-strings,single-number,number-of-1-bits,counting-bits,reverse-bits,missing-number,sum-of-two-integers,reverse-integer`.split("\n").flatMap(l=>{const[c,s]=l.split("|");return s.split(",").map(x=>({s:x,c}))});
+// week: title | resource name | url | six daily tasks
+const W=[
+["Linux","OverTheWire Bandit","https://overthewire.org/wargames/bandit/","Bandit levels 0-5; note every command","Bandit 6-12","Permissions: chmod, chown, sudo, SUID. Create 2 users and a shared folder","Processes and services: ps, top, kill, systemctl, journalctl","Bandit 13-18","Harden a Linux VM: SSH keys only, firewall, updates. Write the steps"],
+["Networking","Cloudflare Learning Center","https://www.cloudflare.com/learning/","OSI and TCP/IP; explain each layer aloud","Subnetting: solve 20 CIDR questions","DNS: trace a lookup with dig and explain it","HTTP and TLS: curl -v, then read a certificate chain with openssl s_client","Capture a TCP handshake in Wireshark","Scan your own lab VM with nmap and explain results"],
+["Bash & Python automation","Bash manual","https://www.gnu.org/software/bash/manual/","Bash variables, loops, exit codes","Script a backup with rotation","Parse an auth log for failed logins in Bash","Rewrite that parser in Python with tests","Write a port scanner for your own lab","Schedule a script with cron and log output"],
+["Git & GitHub","Learn Git Branching","https://learngitbranching.js.org/","Branching and merging levels","Rebase, cherry-pick, reset vs revert","Open a PR with review checklist on your own repo","Add branch protection and signed commits","Scan your repos for leaked secrets with gitleaks","Polish one project README with a diagram"],
+["Docker","Docker get started","https://docs.docker.com/get-started/","Images vs containers; run and inspect","Write a Dockerfile for one of your apps","Multi-stage build; shrink the image","Volumes and networks","Docker Compose: app plus database","Run as non-root and scan with Trivy"],
+["CI/CD","GitHub Actions docs","https://docs.github.com/en/actions","First workflow: lint on push","Run tests with a matrix","Build and push a Docker image","Use secrets and least-privilege permissions","Add dependency and image scanning","Deploy automatically; document rollback"],
+["Web security I","PortSwigger Academy","https://portswigger.net/web-security","SQL injection: 3 labs","SQL injection: 3 more labs","Cross-site scripting: 3 labs","Authentication: 3 labs","Access control: 3 labs","Write up your best lab: cause, exploit, fix"],
+["Web security II","OWASP Top Ten","https://owasp.org/www-project-top-ten/","SSRF labs","CSRF labs","Command injection and path traversal labs","API testing labs","LLM attack labs (links to your thesis interests)","Threat model one of your apps with STRIDE"],
+["AWS foundations","AWS Skill Builder","https://skillbuilder.aws/","Set a budget alert and MFA before anything else","IAM users, roles, policies: write a least-privilege policy","EC2 and security groups","S3: block public access, encryption","VPC: public and private subnets","Lambda plus CloudWatch logs; then delete unused resources"],
+["Cloud security","flAWS","http://flaws.cloud/","flAWS levels 1-3","flAWS levels 4-6","CloudTrail: find who did what","KMS and Secrets Manager","GuardDuty and Security Hub: learn the findings, watch costs","Audit your account with Prowler and fix 5 findings"],
+["Terraform","HashiCorp tutorials","https://developer.hashicorp.com/terraform/tutorials","init, plan, apply, destroy","Variables, outputs, state","Build a VPC and server as code","Modules, then configure the server with one Ansible playbook","Remote state with locking and encryption","Scan with Checkov and fix findings"],
+["Kubernetes","Kubernetes tutorials","https://kubernetes.io/docs/tutorials/","Start a local cluster; pods","Deployments and rolling updates","Services and ingress","ConfigMaps and Secrets","Probes, requests, limits","Debug a broken pod: describe, logs, events"],
+["Kubernetes security","K8s security docs","https://kubernetes.io/docs/concepts/security/","RBAC least privilege","Pod Security Standards","Network policies","Image scanning, signing with cosign, and an SBOM with Syft","Run kube-bench and read the results","Write a hardening checklist"],
+["DevSecOps capstone","OWASP DevSecOps","https://owasp.org/www-project-devsecops-guideline/","Pick an app and draw the architecture","Terraform the infrastructure","Pipeline with SAST, secret scanning and a dependency check","Add image and IaC scanning gates","Deploy (GitOps with Argo CD if you can) with logging and alerts","README, diagram, demo; add to your CV"],
+["Monitoring & incident response","Prometheus docs","https://prometheus.io/docs/introduction/overview/","Prometheus metrics","Grafana dashboard","Alerts that matter; map one to a MITRE ATT&CK technique","Centralise logs and search an attack","Incident drill: leaked access key","Write a blameless postmortem"],
+["System design & CS core","System Design Primer","https://github.com/donnemartin/system-design-primer","Scaling, load balancers, caching","Databases: indexes, transactions, sharding","Design a URL shortener","Design a rate limiter","Revise OS: processes, threads, deadlock","Revise OOP and SQL joins"],
+["Apply & interview","Your CV and GitHub","https://github.com/","Tailor CV for software engineering; send 5 applications","Tailor CV for security/DevOps; send 5 applications","Record a 2-minute self introduction","Prepare 6 STAR stories","Mock interview: coding plus project deep dive","Follow up, send 5 more, list weak spots"]];
+const Q=[["What happens when you type a URL and press Enter?","DNS lookup, TCP (or QUIC) connection, TLS handshake, HTTP request, server processing, response, browser parsing and rendering."],["TCP vs UDP?","TCP is connection-based, ordered and reliable. UDP has no handshake or delivery guarantee, so lower overhead."],["Symmetric vs asymmetric encryption?","Symmetric uses one shared key and is fast. Asymmetric uses a public/private pair; TLS uses it to authenticate and agree keys, then encrypts symmetrically."],["Hashing vs encryption?","Hashing is one-way; encryption is reversible with a key. Store passwords with a salted slow hash such as Argon2 or bcrypt."],["How do you stop SQL injection?","Parameterised queries first, plus input validation and least-privilege database accounts."],["XSS vs CSRF?","XSS runs attacker script in your site. CSRF makes a logged-in browser send an unwanted request."],["Authentication vs authorisation?","Who you are vs what you may do."],["Image vs container?","An image is a read-only template; a container is a running instance with a writable layer."],["Container vs VM?","Containers share the host kernel; VMs run their own guest OS and isolate more strongly."],["CI vs CD?","CI merges and tests changes often. CD keeps them releasable (delivery) or releases automatically (deployment)."],["What is the AWS shared responsibility model?","AWS secures the cloud itself; you secure what you put in it: identities, data, configuration. The split shifts by service."],["Security group vs network ACL?","Security groups are stateful, attached to resources, allow rules only. NACLs are stateless, per subnet, allow and deny."],["Why does Terraform state matter?","It maps code to real resources and can hold secrets, so store it remotely, encrypted and locked."],["Deployment vs StatefulSet?","Deployments manage interchangeable pods; StatefulSets give stable identity and storage."],["A server is slow. What do you check?","Recent changes, then CPU, memory, disk, network, processes and logs. Narrow down before fixing."],["An access key was pushed to GitHub. What now?","Revoke or rotate it first, check audit logs for use, remove resources the attacker made, then clean history and add secret scanning."],["Process vs thread?","Processes have separate memory; threads in one process share it."],["What is prompt injection?","Untrusted input that steers a model away from its instructions. Limit tool permissions, separate and check data, require approval for risky actions."]];
+const TOTAL=119,$=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+let M={},doc=null,cloud=false,tab="Today",view=null,qi=0,show=false,timer=null,end=0;
+try{M=JSON.parse(localStorage.getItem("m119"))||{}}catch(e){}
+const get=k=>M[k]?M[k][0]:0;
+function merge(o){for(const k in o)if(!M[k]||o[k][1]>M[k][1])M[k]=o[k]}
+let st,busy=false,dirty=false;
+function persist(){try{localStorage.setItem("m119",JSON.stringify(M))}catch(e){}dirty=true;clearTimeout(st);st=setTimeout(push,800)}
+async function push(){if(!cloud||busy||!dirty)return;busy=true;dirty=false;try{await doc.set({json:JSON.stringify(M)})}catch(e){$("sync").textContent="Cloud save failed; kept on this device."}busy=false;if(dirty)push()}
+function set(k,v){M[k]=[v,Date.now()];persist()}
+function mark(){set("log:"+today(),1)}
+const title=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join(" ").replace("3sum","3Sum").replace("Powx N","Pow(x, n)");
+function plan(d){const w=Math.floor(d/7),r=d%7,t=[];
+ if(r==6){t.push({k:"d"+d+":rev",x:"Redo every problem due for review, without looking at old code"},{k:"d"+d+":con",x:"Timed contest: LeetCode weekly or virtual, 90 minutes"},{k:"d"+d+":ap",x:w<4?"Update GitHub and LinkedIn with this week's work":"Send 5 job or internship applications and log them"},{k:"d"+d+":teach",x:"Explain this week's "+W[w][0]+" topic aloud in 5 minutes"});return{w,t,p:[]}}
+ const n=w*6+r;let p=[];
+ if(n<84)p=P.slice(Math.floor(n*P.length/84),Math.floor((n+1)*P.length/84));
+ else p=[P[(n*37)%P.length],P[(n*37+71)%P.length]];
+ t.push({k:"d"+d+":ops",x:W[w][3+r],r:W[w]},{k:"d"+d+":q",x:"Answer 3 interview questions aloud (Drill tab)"});
+ if(n>=84)t.push({k:"d"+d+":mock",x:"Do both problems as a mock: 35 minutes each, talk while coding"});
+ return{w,t,p}}
+const complete=d=>{const a=plan(d);return a.t.every(t=>get(t.k))&&a.p.every(p=>get("d"+d+":p:"+p.s))};
+const first=()=>{for(let d=0;d<TOTAL;d++)if(!complete(d))return d;return TOTAL-1};
+function el(tag,props,...kids){const e=document.createElement(tag);Object.assign(e,props||{});e.append(...kids.filter(x=>x!=null));return e}
+const link=(t,u)=>el("a",{href:u,target:"_blank",rel:"noopener",textContent:t});
+const btn=(t,f,on)=>el("button",{textContent:t,onclick:f,className:on?"on":""});
+function solve(p,key,alone){const lvl=alone?(get("lv:"+p)||0)+1:0;set("lv:"+p,lvl);set("due:"+p,today()+(alone?[7,21,45][Math.min(lvl-1,2)]:2));set("ok:"+p,1);if(key)set(key,alone?"alone":"help");mark();render()}
+function probRow(p,key){const v=key&&get(key);
+ const note=el("textarea",{rows:2,placeholder:"Pattern, key idea, time and space complexity",value:get("n:"+p.s)||""});note.onchange=()=>set("n:"+p.s,note.value);
+ return el("div",{className:"task"},el("div",null,link(title(p.s),"https://leetcode.com/problems/"+p.s+"/")," ",el("small",{textContent:p.c}),
+  el("div",{className:"btns"},btn("Solved alone",()=>solve(p.s,key,true),v=="alone"),btn("Needed help",()=>solve(p.s,key,false),v=="help"),v?btn("Undo",()=>{set(key,0);set("due:"+p.s,0);set("ok:"+p.s,0);set("lv:"+p.s,0);render()}):null),note))}
+const card=(h,...k)=>el("div",{className:"card"},el("h2",{textContent:h}),...k);
+const bar=f=>el("div",{className:"bar"},el("i",{style:"width:"+Math.round(f*100)+"%"}));
+const V={
+Today(){const d=view??first(),a=plan(d),out=el("div"),start=get("start");
+ const behind=start?Math.min(today()-start,TOTAL-1)-first():0;
+ out.append(el("div",{className:"card row"},btn("← Prev",()=>{view=Math.max(0,d-1);render()}),el("div",null,el("b",{textContent:"Day "+(d+1)+" · Week "+(a.w+1)+": "+W[a.w][0]}),el("br"),el("small",{textContent:!start?"The clock starts at your first tick.":behind>0?behind+" day(s) behind the calendar. Catch up gradually.":"On pace."})),btn("Next →",()=>{view=Math.min(TOTAL-1,d+1);render()})));
+ if(complete(d))out.append(card("Mission complete ✓",el("div",{textContent:"Day "+(d+1)+" is done. Rest, or press Next."})));
+ if(a.p.length)out.append(card("Code (about 2 hours)",el("small",{textContent:"Try 25 minutes alone before any hint. If stuck, study the idea, then retype from memory."}),...a.p.map(p=>probRow(p,"d"+d+":p:"+p.s))));
+ const due=P.filter(p=>get("due:"+p.s)&&get("due:"+p.s)<=today());
+ if(due.length)out.append(card("Review due: "+due.length,...due.slice(0,a.p.length?3:12).map(p=>probRow(p))));
+ out.append(card(a.p.length?"Build and defend (about 2 hours)":"Weekly checkpoint",...a.t.map(t=>{const c=el("input",{type:"checkbox",checked:!!get(t.k)});c.onchange=()=>{if(!get("start"))set("start",today());set(t.k,c.checked?1:0);if(c.checked)mark();render()};
+  return el("label",{className:"task"},c,el("div",null,t.x,t.r?el("div",null,link(t.r[1],t.r[2])):null))})));
+ return out},
+Roadmap(){const out=card("17-week roadmap");W.forEach((w,i)=>{let n=0;for(let d=i*7;d<i*7+7;d++)n+=complete(d);
+ out.append(el("details",null,el("summary",{textContent:"Week "+(i+1)+": "+w[0]+" ("+n+"/7 days)"}),bar(n/7),el("ol",null,...w.slice(3).map(x=>el("li",{textContent:x}))),link(w[1],w[2]),el("div",null,btn("Open week",()=>{view=i*7;tab="Today";render()}))))});return out},
+Problems(){const out=card("Core problem set: "+P.length);[...new Set(P.map(p=>p.c))].forEach(c=>{const l=P.filter(p=>p.c==c),n=l.filter(p=>get("ok:"+p.s)).length;
+ const box=el("div"),det=el("details",{open:view==c},el("summary",{textContent:c+" ("+n+"/"+l.length+")"}),bar(n/l.length),box);
+ const fill=()=>{if(det.open&&!box.childNodes.length)box.append(...l.map(p=>{const r=probRow(p);if(get("ok:"+p.s))r.firstChild.prepend("✓ ");return r}))};det.ontoggle=fill;fill();out.append(det)});return out},
+Drill(){const q=Q[qi];const clock=el("div",{id:"clock",textContent:left()});
+ return el("div",null,card("Interview question "+(qi+1)+"/"+Q.length,el("p",{textContent:q[0]}),show?el("p",{className:"mut",textContent:q[1]}):null,el("div",{className:"btns"},btn(show?"Hide answer":"Show answer",()=>{show=!show;render()}),btn("Next question",()=>{qi=(qi+1)%Q.length;show=false;render()}))),
+ card("Mock interview timer",clock,el("div",{className:"btns"},btn("Start 35 min",()=>{end=Date.now()+2100000;clearInterval(timer);timer=setInterval(()=>{const c=$("clock");if(c)c.textContent=left();if(Date.now()>=end)clearInterval(timer)},500)}),btn("Reset",()=>{clearInterval(timer);end=0;render()})),el("p",{textContent:"Clarify, give examples, state brute force, improve, code, test, give complexity."})))},
+Backup(){const a=el("textarea",{rows:5,placeholder:"Paste a backup here to restore"});const msg=el("small");
+ return card("Backup",el("div",{className:"btns"},btn("Copy my progress",()=>navigator.clipboard.writeText(JSON.stringify(M)).then(()=>msg.textContent="Copied.",()=>{a.value=JSON.stringify(M);msg.textContent="Select the text and copy it."})),btn("Restore from box",()=>{try{merge(JSON.parse(a.value));persist();msg.textContent="Merged.";render()}catch(e){msg.textContent="That is not a valid backup."}})),a,msg)}};
+function left(){const s=end?Math.max(0,Math.ceil((end-Date.now())/1000)):2100;return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function render(){$("nav").replaceChildren(...Object.keys(V).map(k=>btn(k,()=>{tab=k;view=null;show=false;render()},k==tab)));
+ $("view").replaceChildren(V[tab]());
+ let s=0,t=today();if(!get("log:"+t))t--;while(get("log:"+t)){s++;t--}
+ let done=0;for(let d=0;d<TOTAL;d++)done+=complete(d);
+ $("sDay").textContent=(first()+1)+"/"+TOTAL;$("sStreak").textContent=s;$("sSolved").textContent=P.filter(p=>get("ok:"+p.s)).length+"/"+P.length;$("sPct").textContent=Math.round(done/TOTAL*100)+"%"}
+const origMark=mark;mark=function(){if(!get("start"))set("start",today());origMark()};
+render();
+(async()=>{try{const[db,user]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!user)throw 0;
+ doc=db.collection("data/users/"+await user.id()).doc("state");
+ doc.onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache)return;if(s.exists){try{merge(JSON.parse(s.data().json))}catch(e){}}
+  const firstLoad=!cloud;cloud=true;$("sync").textContent="Synced to your account.";
+  if(firstLoad&&Object.keys(M).length)persist();
+  if(!/TEXTAREA/.test(document.activeElement.tagName))render()},()=>{$("sync").textContent="Saved on this device."})
+}catch(e){$("sync").textContent="Saved on this device."}})();
+</script>
+<script>
+const solved=()=>P.filter(p=>get("ok:"+p.s));
+const xp=()=>Object.keys(M).reduce((n,k)=>n+(!get(k)?0:k.startsWith("ok:")?30:/^d\d+:(ops|q|mock|rev|con|ap|teach)$/.test(k)?15:k.startsWith("log:")?10:k.startsWith("adv:")?50:/^(qz|sh):/.test(k)?10:0),0);
+const head=el("header"),lv=el("div",{id:"lvl"}),lb=el("div");document.querySelector(".stats").before(head);
+const h=document.querySelector("h1");h.textContent="🚀 Mission 119";head.append(h,h.nextElementSibling,lv,lb);
+function party(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;for(let i=0;i<50;i++){const c=el("i",{className:"fx"});c.style.cssText=`left:${Math.random()*100}vw;background:var(--${["acc","c1","c2","c3"][i%4]});animation-delay:${Math.random()*.3}s`;document.body.append(c);setTimeout(()=>c.remove(),1900)}}
+const count=r=>Object.keys(M).filter(k=>r.test(k)&&get(k)).length;
+const streak=()=>+$("sStreak").textContent||0;
+V.Stats=()=>{const t=today(),n=solved().length,heat=el("div",{className:"heat"});
+ for(let d=TOTAL-1;d>=0;d--)heat.append(el("i",{className:get("log:"+(t-d))?"a":""}));
+ const B=[["🌱","First solve",n>=1],["🔥","7-day streak",streak()>=7],["⚡","30-day streak",streak()>=30],["🧩","50 problems",n>=50],["🏆","All "+P.length,n>=P.length],["🛠️","50 tasks",count(/^d\d+:(ops|q|mock|rev|con|ap|teach)$/)>=50],["🧠","Quiz master",count(/^qz:/)>=QZ.length],["💻","Shell pro",count(/^sh:/)>=SH.length],["🛡️","10 challenges",count(/^adv:/)>=10]];
+ return el("div",null,card("Activity, last 17 weeks",heat),card("Badges",el("div",{className:"badges"},...B.map(([i,x,g])=>el("div",{className:"badge"+(g?" got":""),textContent:i+"\n"+x+(g?" ✓":"")})))),
+ card("Topic mastery",...[...new Set(P.map(p=>p.c))].map(c=>{const l=P.filter(p=>p.c==c),k=l.filter(p=>get("ok:"+p.s)).length;return el("div",null,el("small",{textContent:c+" "+k+"/"+l.length}),bar(k/l.length))})))};
+const QZ=[["Default port for SSH?",["53","80","22"],2],["Default port for HTTPS?",["443","8080","21"],0],["Default port for DNS?",["25","53","110"],1],["Which is one-way?",["Encryption","Hashing","Encoding"],1],["Which AWS firewall is stateful?",["Network ACL","Route table","Security group"],2],["How many usable hosts in an IPv4 /24?",["254","256","128"],0],["Best fix for SQL injection?",["Hide errors","Parameterised queries","Longer passwords"],1],["Which Git command safely undoes a pushed commit?",["git revert","git reset --hard","git clean"],0]];
+const SH=[["Show listening TCP and UDP ports with ss",/^ss -(?=\S*t)(?=\S*u)(?=\S*l)[a-z]+$/,"ss -tuln"],["Make run.sh executable",/^chmod (\+x|u\+x|755) (\.\/)?run\.sh$/,"chmod +x run.sh"],["List all files, including hidden, in long format",/^ls -(la|al)h?$/,"ls -la"],["Follow new lines in app.log",/^tail -f app\.log$/,"tail -f app.log"],["Find lines containing error in app.log, ignoring case",/^grep -i ["']?error["']? app\.log$/,"grep -i error app.log"],["Show running containers",/^docker (ps|container ls)$/,"docker ps"],["Create and switch to a Git branch named dev",/^git (switch -c|checkout -b) dev$/,"git switch -c dev"],["Show disk space in human-readable units",/^df -h$/,"df -h"]];
+const ADV=["Write a script that lists SUID files and explain each risk","Explain a full packet capture of an HTTPS request","Build a log alerting script with tests","Rewrite a messy branch history with interactive rebase","Get an image under 50 MB, running as non-root","Pin actions to commit SHAs and use OIDC","Solve a practitioner-level SQL injection lab","Write a threat model with fixes for one app","Write an IAM policy with conditions and test it","Detect your own test action in CloudTrail","Publish a reusable Terraform module","Break and repair a deployment, then write it up","Enforce default-deny network policies","Add signed images to your capstone pipeline","Write an alert runbook and rehearse it","Design a chat system and defend the trade-offs","Do a full mock interview with a friend"];
+let qz=0,qmsg="",sh=0,smsg="",pick=null;
+const win=k=>{set(k,1);mark()};
+V.Arena=()=>{const [qt,o,ok]=QZ[qz],[st,re,ans]=SH[sh],cmd=el("input",{className:"code",placeholder:"$ type the command"});
+ const run=()=>{const good=re.test(cmd.value.trim().replace(/\s+/g," "));smsg=good?"Correct! ✓":"Not quite. Try again.";if(good)win("sh:"+sh);render()};cmd.onkeydown=e=>{if(e.key=="Enter")run()};
+ const cur=Math.floor(first()/7),pr=pick&&P.find(p=>p.s==pick);
+ return el("div",null,
+ card("Port and security quiz "+(qz+1)+"/"+QZ.length,el("p",{textContent:qt}),...o.map((x,i)=>{const b=btn(x,()=>{qmsg=i==ok?"Correct! ✓":"Not quite. Try again.";if(i==ok)win("qz:"+qz);render()});b.className="opt";return b}),btn("Next question",()=>{qz=(qz+1)%QZ.length;qmsg="";render()}),el("p",{textContent:qmsg})),
+ card("Terminal challenge "+(sh+1)+"/"+SH.length,el("p",{textContent:st}),cmd,el("div",{className:"btns"},btn("Run",run),btn("Show answer",()=>{smsg="$ "+ans;render()}),btn("Next",()=>{sh=(sh+1)%SH.length;smsg="";render()})),el("p",{textContent:smsg})),
+ card("Random problem roulette",btn("🎲 Pick an unsolved problem",()=>{const u=P.filter(p=>!get("ok:"+p.s));pick=u.length?u[Math.floor(Math.random()*u.length)].s:null;render()}),pr?probRow(pr):null),
+ card("Advanced challenges (+50 XP each)",...ADV.map((x,i)=>{const c=el("input",{type:"checkbox",checked:!!get("adv:"+i)});c.onchange=()=>{set("adv:"+i,c.checked?1:0);if(c.checked)mark();render()};return el("label",{className:"task"},c,el("div",null,el("small",{textContent:"Week "+(i+1)+(i==cur?" · current":"")}),el("div",{textContent:x})))})))};
+let coach,ai=null;
+const coachCard=()=>{if(coach)return coach;let i=0;
+ const q=el("p"),a=el("textarea",{rows:5,placeholder:"Type your answer as you would say it"}),out=el("p");out.style.whiteSpace="pre-wrap";
+ const pick=()=>{i=Math.floor(Math.random()*Q.length);q.textContent=Q[i][0];a.value=out.textContent=""};
+ const go=btn("Grade my answer",async()=>{if(!a.value.trim()){out.textContent="Write an answer first.";return}
+  if(!ai){out.textContent="AI grading isn't available in this view. Reference answer: "+Q[i][1];return}
+  go.disabled=true;out.textContent="Thinking…";
+  try{await ai("You are an honest interview coach. Score this answer out of 10, say what is right, what is missing or wrong, then give a better short answer. Plain text, under 150 words.\nQuestion: "+Q[i][0]+"\nReference: "+Q[i][1]+"\nAnswer: "+a.value,{cache:false,onText:({text})=>out.textContent=text})}
+  catch(e){out.textContent="Couldn't grade that. Try again later. Reference answer: "+Q[i][1]}go.disabled=false},true);
+ pick();return coach=card("AI interview coach",q,a,el("div",{className:"btns"},go,btn("New question",pick)),out)};
+const drill=V.Drill;V.Drill=()=>{const d=drill();d.append(coachCard());return d};
+const base=render;let lastDone=null;
+render=function(){base();
+ const x=xp(),L=Math.floor(x/200)+1;lv.textContent="Level "+L+" · "+["Recruit","Cadet","Operator","Specialist","Expert","Commander"][Math.min(5,Math.floor((L-1)/3))]+" · "+x+" XP";lb.replaceChildren(bar(x%200/200));
+ const done=Object.keys(M).filter(k=>get(k)&&(/^(ok|d\d+|adv|qz|sh):/.test(k))).length;
+ if(lastDone!==null&&done>lastDone)party();lastDone=done;
+ if(tab=="Problems"){const f=el("input",{id:"find",placeholder:"Search problems by name"}),res=el("div");
+  f.oninput=()=>{const t=f.value.trim().toLowerCase();res.replaceChildren(...(t?P.filter(p=>title(p.s).toLowerCase().includes(t)).slice(0,8).map(p=>probRow(p)):[]))};
+  const r=btn("Surprise me with an unsolved one",()=>{const u=P.filter(p=>!get("ok:"+p.s));if(u.length){f.value="";res.replaceChildren(probRow(u[Math.floor(Math.random()*u.length)]))}});
+  $("view").prepend(el("div",{className:"card"},f,r,res))}};
+render();
+window.claude?.use("sample").then(s=>ai=s).catch(()=>{});
+</script>
+</body>
+</html>
